@@ -1,0 +1,14 @@
+# robots.txt for UBP Protocol
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://ubprotocol.com/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 0
+
+# Block specific bots if needed (uncomment to use)
+# User-agent: BadBot
+# Disallow: /

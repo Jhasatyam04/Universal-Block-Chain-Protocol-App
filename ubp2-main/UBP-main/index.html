@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>UBP Profile Demo — Twitter handle → Solana</title>
+
+<!-- Solana web3 (iife build) -->
+<script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.js"></script>
+
+<!-- External CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>UBP Profile Demo</h1>
+        <p class="lead">Use a Twitter handle as a UBP ID, link a Phantom wallet, and send SOL using the UBP resolver.</p>
+      </div>
+      <div class="badge">Demo • Dev-friendly • Solana Devnet</div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: actions -->
+      <div class="card">
+        <h3>Create / Link UBP Profile</h3>
+
+        <label for="twitterHandle">Twitter Handle</label>
+        <input id="twitterHandle" placeholder="@yourhandle" autocomplete="off">
+
+        <div class="spacer"></div>
+        <label>Phantom Wallet Connection</label>
+        <div class="row">
+          <button id="connectPhantom">Connect Phantom</button>
+          <button id="claimProfile" class="secondary">Claim Profile</button>
+        </div>
+
+        <div id="walletNotice">Not connected to Phantom.</div>
+
+        <div class="spacer"></div>
+        <h4>Your Profiles</h4>
+        <div id="profiles" class="profiles"></div>
+
+        <div class="spacer"></div>
+        <div class="notice">
+          <strong>Tip:</strong> Profiles are stored locally in your browser. For production, connect this to your resolver backend or on-chain registry.
+        </div>
+      </div>
+
+      <!-- RIGHT: resolver + send -->
+      <div class="card">
+        <h3>Resolve UBP & Send SOL</h3>
+
+        <label for="ubpInput">UBP Link</label>
+        <input id="ubpInput" placeholder="ubp:twitter/@yourhandle" autocomplete="off">
+
+        <div class="spacer-sm"></div>
+        <div class="row">
+          <button id="resolveBtn">Resolve</button>
+          <button id="loadExample" class="secondary">Load Example</button>
+        </div>
+
+        <div class="spacer"></div>
+        <div id="resolveBox" class="muted">Resolved address will appear here.</div>
+
+        <div class="spacer"></div>
+        <label>Amount (SOL)</label>
+        <input id="sendAmount" type="number" min="0" step="0.000001" placeholder="0.01">
+
+        <div class="spacer-sm"></div>
+        <div class="row">
+          <button id="sendBtn" disabled>Send SOL</button>
+          <button id="switchNet" class="secondary">Use Mainnet</button>
+        </div>
+
+        <div class="spacer"></div>
+        <pre id="log">Status: idle</pre>
+        
+        <div class="notice">
+          <strong>Important:</strong> This demo uses Phantom wallet. To test safely, use Devnet. Switching to Mainnet sends real SOL.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<!-- External JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
